@@ -1,0 +1,4 @@
+[
+  { "type": "normal", "fileName": "3d-dark.svg", "backgroundColor": "#07102a", "foregroundColor": "#f6efdd", "strongColor": "#a7ff7c", "weakColor": "#8794bd", "radarColor": "#6f97ee", "growingAnimation": true, "contribColors": ["#1b2a57", "#4f74c9", "#8fb0f2", "#7ddc55", "#b8ff92"] },
+  { "type": "normal", "fileName": "3d-light.svg", "backgroundColor": "#f3ecd9", "foregroundColor": "#0c1a3e", "strongColor": "#17803a", "weakColor": "#59648a", "radarColor": "#4f74c9", "growingAnimation": true, "contribColors": ["#ddd2b4", "#a9bfee", "#5876b8", "#63b944", "#2b7d1c"] }
+]

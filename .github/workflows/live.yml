@@ -1,0 +1,81 @@
+name: Live cards
+
+# Redraws the cards in the README and puts them on the `live` branch, so `main` keeps a clean history.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  issues:
+    types: [opened, deleted]
+  push:
+    branches: [main]
+    paths: ['scripts/**', 'assets/rubik.woff2', '.github/workflows/live.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: live-cards
+
+jobs:
+  # Other people's code runs here on its own, where the token can only read.
+  outside:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'drop:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            outside/snake-dark.svg?color_snake=#a7ff7c&color_dots=#16234f,#3a5aa8,#6f97ee,#a9c3ff,#e9f0ff
+            outside/snake-light.svg?color_snake=#17803a&color_dots=#e6dcc3,#b7caf3,#7f9fe0,#4f74c9,#1c2c5c
+      - name: 3D landscape
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: scripts/3d.json
+      - run: cp profile-3d-contrib/3d-*.svg outside/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: outside
+          path: outside/*.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  draw:
+    needs: outside
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the `live` branch
+      issues: write # closing the visitors' issues
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node --test scripts/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: outside
+          path: out
+      - run: node scripts/draw.mjs out
+      - run: node scripts/guests.mjs out
+      - name: Publish the cards
+        run: |
+          cd out
+          git init -q -b live
+          git add .
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'chore: redraw the live cards'
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -qf "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" live
+      - name: Close the visitor's issue
+        if: github.event_name == 'issues' && github.event.action == 'opened'
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --comment "Your drop is in the pool. It shows up on [the profile](https://github.com/$GITHUB_REPOSITORY_OWNER) within a few minutes. Thank you for stopping by."
