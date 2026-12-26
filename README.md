@@ -343,7 +343,7 @@ Pick a colour, press the create button on the next page, and a drop with your na
 
 <div align="center">
 
-| Medal | Competition | Level | Year |
+| 🏅 | Competition | Level | Year |
 |:---:|:---|:---|:---:|
 | 🥈 | Statistika Ria and Festival Sains Data **(SATRIA DATA)** | University | 2024 |
 | 🥈 | **GEMASTIK** - Programming Division | East Indonesia Region | 2024 |
@@ -414,7 +414,7 @@ If you are building something in machine learning, AI or data science, I would l
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0C1A3E%2C50:4F74C9%2C100:A7F57F&amp;height=130&amp;section=footer"><img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:F0E7D1,50:8FB0F2,100:A7F57F&amp;height=130&amp;section=footer" alt="" width="100%"></picture>
 
 <p align="center">
-<sub>Made with care by Yermia Turangan. The cards redraw themselves every three hours with <a href=".github/workflows/live.yml">GitHub Actions</a> and <a href="scripts">a few small scripts</a>.</sub><br>
+<sub>Made with care by Yermia Turangan. The cards redraw themselves a few times a day with <a href=".github/workflows/live.yml">GitHub Actions</a> and <a href="scripts">a few small scripts</a>.</sub><br>
 <img src="https://img.shields.io/badge/Built%20with-Markdown-0C1A3E?style=flat-square&amp;logo=markdown&amp;logoColor=white" alt="Built with Markdown">
 <img src="https://img.shields.io/badge/Powered%20by-GitHub%20Actions-4F74C9?style=flat-square&amp;logo=githubactions&amp;logoColor=white" alt="Powered by GitHub Actions">
 <img src="https://img.shields.io/github/last-commit/Yersolid07/Yersolid07/live?style=flat-square&amp;label=Last%20updated&amp;labelColor=0C1A3E&amp;color=2F8F1D" alt="Last updated">
